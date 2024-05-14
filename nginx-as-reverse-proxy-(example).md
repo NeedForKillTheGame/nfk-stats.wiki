@@ -22,7 +22,6 @@ server {
                 # max uploaded demo size
                 client_max_body_size 8M;
 
-                # example proxy pass params is included below
                 include snippets/proxypass.conf;
                 proxy_pass http://127.0.0.1:8080;
         }
@@ -68,6 +67,7 @@ server {
                 #deny all;
                 auth_basic "Protected area";
                 auth_basic_user_file snippets/nfkstats_auth;
+
                 include /etc/nginx/snippets/proxypass.conf;
                 proxy_pass http://127.0.0.1:8080;
         }
